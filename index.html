@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>FP3級 スマホ演習</title>
+<meta name="claude:search" content="FP技能検定3級の学習アプリ。○×・三択の知識問題と数値が毎回変わる計算ドリルを解き、学科60問・実技20問の模擬試験で本番の練習ができる。範囲ごとの要点、速算表のまとめ、電卓、今日の復習つき。スマホ向けの問題集・過去問演習アプリ。">
+<meta name="theme-color" content="#8a5716">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="FP3級">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="wrap">
+  <h1>FP3級 スマホ演習</h1>
+  <div class="tabs">
+    <button class="tab on" data-v="home">学習</button>
+    <button class="tab" data-v="topics">範囲</button>
+    <button class="tab" data-v="mockhome">模試</button>
+    <button class="tab" data-v="formula">まとめ</button>
+  </div>
+  <div id="home"></div>
+  <div id="topics" class="hide"></div>
+  <div id="topic" class="hide"></div>
+  <div id="mockhome" class="hide"></div>
+  <div id="mock" class="hide"></div>
+  <div id="formula" class="hide"></div>
+  <div id="quiz" class="hide"></div>
+  <div id="backup" class="hide"></div>
+</div>
+
+<button class="fab" onclick="calcOpen()" aria-label="電卓">電卓</button>
+<div id="calc" class="sheet hide">
+  <div class="sheet-in">
+    <div class="calc-top"><span class="small">電卓</span><button class="link" onclick="calcClose()">閉じる</button></div>
+    <div class="cdisp"><div id="cexp">0</div><div id="cres"></div></div>
+    <div class="keys"><button data-k="C">C</button><button data-k="(">(</button><button data-k=")">)</button><button data-k="÷">÷</button><button data-k="7">7</button><button data-k="8">8</button><button data-k="9">9</button><button data-k="×">×</button><button data-k="4">4</button><button data-k="5">5</button><button data-k="6">6</button><button data-k="−">−</button><button data-k="1">1</button><button data-k="2">2</button><button data-k="3">3</button><button data-k="+">+</button><button data-k="0">0</button><button data-k="00">00</button><button data-k=".">.</button><button data-k="=" class=eq>=</button><button data-k="^">^</button><button data-k="%">%</button><button data-k="Ans">Ans</button><button data-k="←">←</button></div>
+  </div>
+</div>
+
+<script src="js/topics.js"></script>
+<script src="js/questions.js"></script>
+<script src="js/drills.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
