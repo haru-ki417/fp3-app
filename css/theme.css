@@ -1,0 +1,112 @@
+/* FP3級 スマホ演習 ― デザイン
+   テーマ：「お札と家計」
+   色：生成りの紙（paper）、紙幣の深い緑（note）、硬貨の金（coin）、6分野それぞれの色（ライフ・リスク・金融・タックス・不動産・相続）
+   書体：本文は端末の日本語ゴシック、金額と数字は Fraunces（同梱・OFL） */
+@font-face{font-family:"Fraunces";font-weight:600;font-display:swap;src:url(../fonts/fraunces-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Fraunces";font-weight:700;font-display:swap;src:url(../fonts/fraunces-latin-700-normal.woff2) format("woff2")}
+:root{
+  --bg:#f7f2e8;--card:#fffdf8;--ink:#1d2a27;--sub:#66706b;--line:#e8dfcd;
+  --note:#0f5449;--note2:#0a3f37;--coin:#e3ab33;--coin-ink:#6b440a;--coin-soft:#fbefd0;
+  --accent:#0f6a5c;--accent-soft:#e1efe9;--ok:#13795f;--ok-soft:#dff1e8;--ng:#d0543b;--ng-soft:#fbe5de;
+  --f1:#0f7a6a;--f2:#2f6db5;--f3:#5a4cc0;--f4:#d18a12;--f5:#a85a32;--f6:#9a3f74;
+  --fig:"Fraunces",Georgia,"Hiragino Mincho ProN","Noto Serif JP",serif;
+  --shadow:0 1px 2px rgba(60,40,10,.05),0 12px 26px -18px rgba(60,40,10,.45);
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#0f1716;--card:#182220;--ink:#ece8de;--sub:#a3aaa4;--line:#2a3532;
+  --note:#0c3d35;--note2:#072b25;--coin:#f0bf55;--coin-ink:#3a2504;--coin-soft:#3a2e14;
+  --accent:#62d2b6;--accent-soft:#183430;--ok:#62d2b6;--ok-soft:#14302a;--ng:#ff9277;--ng-soft:#3b231d;
+  --f1:#4fd0bb;--f2:#7fb0ef;--f3:#a79bff;--f4:#f2bd55;--f5:#e39a72;--f6:#e48fc1;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 12px 26px -16px rgba(0,0,0,.8);}}
+
+body{background:var(--bg) radial-gradient(140% 40% at 50% 0%,color-mix(in srgb,var(--coin) 12%,transparent),transparent 70%) no-repeat fixed}
+button{font-family:inherit;-webkit-tap-highlight-color:transparent}
+
+/* ---- 見出し：ホームでは紙幣、ほかの画面では細い帯 ---- */
+.wrap>h1{position:relative;display:flex;align-items:center;gap:10px;margin:0 0 12px;padding:10px 14px;border-radius:16px;font-size:15.5px;color:#f6ecd3;
+  background:linear-gradient(135deg,#15705f,var(--note) 55%,var(--note2));box-shadow:var(--shadow)}
+.wrap>h1::before{content:"";flex:none;width:26px;height:26px;background:url(../img/mark.svg) center/contain no-repeat}
+.wrap:has(#home:not(.hide))>h1{display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;text-align:left;gap:0;min-height:184px;padding:18px 20px 18px;border-radius:22px;font-size:23px;line-height:1.3;
+  background:url(../img/hero.svg) right center/cover no-repeat,radial-gradient(90% 120% at 0% 100%,#1a7c69,transparent 60%),linear-gradient(135deg,#15705f,var(--note) 55%,var(--note2));
+  box-shadow:inset 0 0 0 6px rgba(255,255,255,.04),inset 0 0 0 7px rgba(243,207,115,.35),var(--shadow)}
+.wrap:has(#home:not(.hide))>h1::before{content:"No. FP-0003";position:absolute;left:22px;top:20px;width:auto;height:auto;background:none;
+  font:700 12px/1 var(--fig);letter-spacing:.18em;color:var(--coin)}
+.wrap:has(#home:not(.hide))>h1::after{content:"ライフプランから相続まで、お金の6分野";display:block;margin-top:4px;font-size:12px;font-weight:500;letter-spacing:.06em;color:rgba(246,236,211,.75)}
+
+/* ---- タブ：丸いピル ---- */
+.tabs{gap:6px;padding:5px;border-radius:999px;background:var(--card);box-shadow:var(--shadow)}
+.tab{border:none;border-radius:999px;background:none;color:var(--sub);padding:9px 0;font-size:13.5px;transition:background .2s,color .2s}
+.tab.on{background:var(--note);color:#f6ecd3;box-shadow:inset 0 -2px 0 var(--coin)}
+@media (prefers-color-scheme:dark){.tab.on{background:var(--accent);color:#06231d}}
+
+/* ---- カード：角の丸い便箋 ---- */
+.card,.fbox,.rev,.trow,.field{border:none;box-shadow:var(--shadow)}
+.card{border-radius:22px;padding:18px 16px 14px;background:var(--card)}
+.card>p.small:first-child,#home>p.small{display:flex;align-items:center;gap:8px;margin:0 0 10px;font-size:12.5px;font-weight:700;letter-spacing:.08em;color:var(--sub)}
+.card>p.small:first-child::before,#home>p.small::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--coin);box-shadow:0 0 0 3px var(--coin-soft)}
+#home>p.small{margin:20px 4px 10px}
+
+/* 金額の数字 */
+.big-num,.score,.mtime,.pct,#cres,#cexp,.pal button,.fbtn b,.chip b,.big.cnt b{font-variant-numeric:tabular-nums lining-nums}
+.big-num,.score,#cres,.mtime{font-family:var(--fig);font-weight:700}
+.big-num{font-size:34px;letter-spacing:-.01em}
+.score-row{background:color-mix(in srgb,var(--coin-soft) 55%,transparent);border-radius:16px;padding:12px 12px 8px;margin:-4px -4px 12px}
+.bar{height:12px;border-radius:999px;background:var(--accent-soft);box-shadow:inset 0 1px 2px rgba(0,0,0,.08)}
+.bar i{border-radius:999px;background:linear-gradient(90deg,var(--accent),#2b9a83 70%,var(--coin))}
+
+/* ---- ボタン ---- */
+.big{border-radius:16px;background:linear-gradient(180deg,#18786a,var(--note));color:#fff;letter-spacing:.03em;box-shadow:0 1px 0 rgba(255,255,255,.18) inset,0 8px 18px -10px rgba(15,84,73,.8)}
+.big:active:not(:disabled){transform:scale(.985)}
+.big.sec{background:var(--accent-soft);color:var(--accent);box-shadow:none}
+.big.cnt{white-space:nowrap}
+.big.cnt b,.chip b{background:var(--card);color:var(--accent)}
+.chip b{background:var(--accent-soft)}
+@media (prefers-color-scheme:dark){.big{background:var(--accent);color:#06231d}.big.sec{background:var(--accent-soft);color:var(--accent)}}
+
+/* ---- 6分野：それぞれの色の帯と番号 ---- */
+.fbox{--fc:var(--f1);border-radius:20px;padding:14px 14px 12px;background:linear-gradient(90deg,color-mix(in srgb,var(--fc) 9%,var(--card)),var(--card) 60%)}
+.fbox:nth-child(1 of .fbox){--fc:var(--f1)}.fbox:nth-child(2 of .fbox){--fc:var(--f2)}.fbox:nth-child(3 of .fbox){--fc:var(--f3)}
+.fbox:nth-child(4 of .fbox){--fc:var(--f4)}.fbox:nth-child(5 of .fbox){--fc:var(--f5)}.fbox:nth-child(6 of .fbox){--fc:var(--f6)}
+#home{counter-reset:fp}
+.fbox{counter-increment:fp}
+.fname{position:relative;padding-left:44px;min-height:34px;color:var(--ink)}
+.fname::before{content:counter(fp,upper-alpha);position:absolute;left:0;top:0;width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  font:700 16px/1 var(--fig);color:#fff;background:var(--fc);box-shadow:0 0 0 3px color-mix(in srgb,var(--fc) 22%,transparent)}
+@media (prefers-color-scheme:dark){.fname::before{color:#0f1716}}
+.fbtn{border-radius:12px;background:color-mix(in srgb,var(--fc,var(--accent)) 12%,var(--card));color:var(--fc,var(--accent))}
+.chip{border-radius:12px;border:none;background:color-mix(in srgb,var(--line) 45%,var(--card))}
+.trow{border-radius:16px}
+
+/* ---- 問題 ---- */
+.meta{font-weight:600}
+.qtext{line-height:1.8}
+.choice{border-radius:16px;border-width:1.5px;padding:14px 16px;box-shadow:0 1px 0 var(--line)}
+.choice.sel{border-color:var(--accent);background:var(--accent-soft)}
+.exp{border-radius:16px;position:relative;padding-left:46px}
+.exp::before{position:absolute;left:12px;top:12px;width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px;color:#fff}
+.exp.ok::before{content:"○";background:var(--ok)}
+.exp.ng::before{content:"×";background:var(--ng)}
+.mark{border-radius:999px}
+.mark.on{border-color:var(--coin);background:var(--coin-soft);color:var(--coin-ink)}
+@media (prefers-color-scheme:dark){.mark.on{color:var(--coin)}}
+
+/* ---- 模試 ---- */
+.mtime{font-size:20px;color:var(--accent)}
+.pal button{border-radius:12px;font-family:var(--fig);font-weight:600}
+.pal button.done{background:var(--note);color:#f6ecd3;border-color:var(--note)}
+.trend{border-bottom:2px solid var(--line)}
+.trend i{border-radius:6px 6px 0 0;background:var(--ng);opacity:.7}.trend i.ok{background:var(--accent);opacity:.9}
+.line60{border-top:2px dashed var(--coin)}
+.subtabs button{border-radius:999px}
+.subtabs button.on{background:var(--note);color:#f6ecd3;border-color:var(--note)}
+.qt th{color:var(--accent)}
+
+/* ---- 電卓：硬貨のボタン ---- */
+.fab{background:linear-gradient(180deg,#f3c75c,#d39a22);color:var(--coin-ink);font-weight:800;box-shadow:0 0 0 3px var(--bg),0 8px 18px rgba(120,80,10,.35)}
+.sheet-in{border-radius:26px 26px 0 0}
+.cdisp{background:linear-gradient(135deg,#15705f,var(--note2));color:#f6ecd3;border-radius:16px}
+#cres{color:var(--coin);font-size:28px}
+.keys button{border-radius:999px;font-family:var(--fig);font-weight:600;font-size:19px;border:none;background:var(--bg);box-shadow:0 1px 0 var(--line)}
+.keys button.eq{background:linear-gradient(180deg,#f3c75c,#d39a22);color:var(--coin-ink)}
+
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
