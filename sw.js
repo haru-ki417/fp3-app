@@ -1,8 +1,8 @@
 // オフラインで使うためのサービスワーカー
 // まず保存してある版を表示し、つながっていれば裏で最新版を取りに行く（次に開いたときに新しい版になる）
-const CACHE = "fp3-v3";
+const CACHE = "fp3-v4";
 const FILES = [
-  "./css/theme.css", "./img/hero.svg", "./img/mark.svg", "./fonts/fraunces-latin-600-normal.woff2", "./fonts/fraunces-latin-700-normal.woff2",
+  "./css/theme.css", "./css/wide.css", "./js/keys.js", "./img/hero.svg", "./img/mark.svg", "./fonts/fraunces-latin-600-normal.woff2", "./fonts/fraunces-latin-700-normal.woff2",
   "./", "./index.html", "./manifest.webmanifest",
   "./css/style.css", "./js/topics.js", "./js/questions.js", "./js/drills.js", "./js/app.js",
   "./icons/icon-192.png", "./icons/icon-512.png", "./icons/apple-touch-icon.png"

@@ -109,4 +109,6 @@ button{font-family:inherit;-webkit-tap-highlight-color:transparent}
 .keys button{border-radius:999px;font-family:var(--fig);font-weight:600;font-size:19px;border:none;background:var(--bg);box-shadow:0 1px 0 var(--line)}
 .keys button.eq{background:linear-gradient(180deg,#f3c75c,#d39a22);color:var(--coin-ink)}
 
+/* 広い画面では、絵を帯の高さに合わせて右に寄せる */
+@media (min-width:720px){.wrap:has(#home:not(.hide))>h1{background-size:auto 100%,auto,auto;background-position:right center}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
