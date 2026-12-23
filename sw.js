@@ -1,6 +1,6 @@
 // オフラインで使うためのサービスワーカー
 // まず保存してある版を表示し、つながっていれば裏で最新版を取りに行く（次に開いたときに新しい版になる）
-const CACHE = "fp3-v5";
+const CACHE = "fp3-v6";
 const FILES = [
   "./css/theme.css", "./css/wide.css", "./js/keys.js", "./img/hero.svg", "./img/mark.svg", "./fonts/fraunces-latin-600-normal.woff2", "./fonts/fraunces-latin-700-normal.woff2",
   "./", "./index.html", "./manifest.webmanifest",
@@ -15,7 +15,8 @@ self.addEventListener("install", e => {
 self.addEventListener("activate", e => {
   e.waitUntil(
     caches.keys()
-      .then(keys => Promise.all(keys.filter(k => k !== CACHE).map(k => caches.delete(k))))
+      // 同じ github.io に置いたほかのアプリの保存分は消さない
+      .then(keys => Promise.all(keys.filter(k => k.startsWith("fp3-") && k !== CACHE).map(k => caches.delete(k))))
       .then(() => self.clients.claim())
   );
 });
